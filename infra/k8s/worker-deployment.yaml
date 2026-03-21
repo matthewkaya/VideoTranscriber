@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coursemigrate-worker
+  namespace: coursemigrate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: coursemigrate-worker
+  template:
+    metadata:
+      labels:
+        app: coursemigrate-worker
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/example/coursemigrate-worker:latest

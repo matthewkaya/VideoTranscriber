@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coursemigrate-worker"
+version = "0.1.0"
+description = "CourseMigrate Celery worker"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "celery>=5.4,<6.0",
+  "pydantic-settings>=2.5,<3.0",
+  "redis>=5.1,<6.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["worker*"]

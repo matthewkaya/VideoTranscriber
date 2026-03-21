@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coursemigrate-web
+  namespace: coursemigrate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: coursemigrate-web
+  template:
+    metadata:
+      labels:
+        app: coursemigrate-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/example/coursemigrate-web:latest
+          ports:
+            - containerPort: 3000
